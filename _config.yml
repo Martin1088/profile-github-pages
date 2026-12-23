@@ -1,0 +1,32 @@
+# Einstellungen für deine GitHub Page / Settings for your GitHub Page
+# Alles mit "TODO" anpassen. / Change everything marked "TODO".
+
+# Dein Name. Steht oben links auf jeder Seite und im Browser-Tab.
+# Your name. Shown top left on every page and in the browser tab.
+title: "TODO: Vorname Nachname"
+
+# Ein Satz über dich in der Hauptsprache. Jede Seite kann eine eigene "description" haben.
+# One sentence about you in the main language. Every page can have its own "description".
+description: "TODO: Ein Satz, zum Beispiel: Softwareentwicklerin mit Schwerpunkt Java und Barrierefreiheit."
+
+# Hauptsprache: de oder en. / Main language: de or en.
+lang: de
+
+# Dein GitHub-Benutzername. / Your GitHub username.
+github_username: "TODO-benutzername"
+
+# Farbschema / Color scheme: petrol, blau, gruen, violett, graphit
+color_scheme: petrol
+
+# Ab hier musst du nichts ändern. / No need to change anything below.
+permalink: pretty
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - workshop/
+  - LICENSE

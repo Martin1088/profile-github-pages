@@ -1,0 +1,224 @@
+/* Design der Profilseite / Design of the profile page
+   Farbschema in _config.yml wählen (color_scheme). Alle Schemata sind auf
+   Kontrast nach WCAG AA geprüft, hell und dunkel.
+   Choose the color scheme in _config.yml (color_scheme). All schemes are
+   checked for WCAG AA contrast, light and dark. */
+
+/* ---------- Grundwerte / base values ---------- */
+:root {
+  --bg: #fdfcfb;
+  --surface: #ffffff;
+  --ink: #1b1c1c;
+  --muted: #464747;
+  --line: #dce4e5;
+  --on-accent: #ffffff;
+  --hero-ink: #ffffff;
+  --hero-lead: #dce4e5;
+  --radius: 12px;
+  --maxw: 50rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121414;
+    --surface: #1b1c1c;
+    --ink: #e3e2e2;
+    --muted: #c7c6c6;
+    --line: #404849;
+    --on-accent: #121414;
+  }
+}
+
+/* ---------- Farbschemata / color schemes ----------
+   primary: Überschriften / headings      accent: Links, Buttons
+   deco: Zierlinien / decoration only     bar: Kopfleiste und Hero / top bar and hero
+   hero-accent: Untertitel und Links im Hero / tagline and links in the hero
+   pill: markierter Menüpunkt / current menu item */
+
+[data-scheme="petrol"] {
+  --primary: #00393f; --accent: #b12d00; --accent-dk: #8a2300; --deco: #e84614;
+  --bar: #00393f; --glow: rgba(0, 126, 140, 0.55); --hero-accent: #ffb5a1;
+  --pill: #b12d00; --pill-ink: #ffffff;
+}
+[data-scheme="blau"] {
+  --primary: #16336b; --accent: #1f4fa3; --accent-dk: #16336b; --deco: #f2a900;
+  --bar: #16336b; --glow: rgba(70, 120, 220, 0.5); --hero-accent: #ffd479;
+  --pill: #ffd479; --pill-ink: #16336b;
+}
+[data-scheme="gruen"] {
+  --primary: #1d4d2b; --accent: #1e6b3a; --accent-dk: #14482a; --deco: #7cb342;
+  --bar: #1d4d2b; --glow: rgba(60, 160, 90, 0.45); --hero-accent: #c5e8a5;
+  --pill: #c5e8a5; --pill-ink: #1d4d2b;
+}
+[data-scheme="violett"] {
+  --primary: #3b1f5c; --accent: #6a3aa8; --accent-dk: #4a2577; --deco: #e0559b;
+  --bar: #3b1f5c; --glow: rgba(140, 90, 220, 0.5); --hero-accent: #ffc2dd;
+  --pill: #ffc2dd; --pill-ink: #3b1f5c;
+}
+[data-scheme="graphit"] {
+  --primary: #24292f; --accent: #0b5cad; --accent-dk: #084785; --deco: #f0b429;
+  --bar: #24292f; --glow: rgba(120, 140, 170, 0.45); --hero-accent: #ffd479;
+  --pill: #ffd479; --pill-ink: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-scheme="petrol"] {
+    --primary: #a0cfd6; --accent: #ffb5a1; --accent-dk: #ffdbd1; --deco: #ff5625;
+    --bar: #002226; --glow: rgba(0, 126, 140, 0.35);
+  }
+  [data-scheme="blau"] {
+    --primary: #a9c4ff; --accent: #8fb1ff; --accent-dk: #bcd0ff;
+    --bar: #0b1a36; --glow: rgba(70, 120, 220, 0.3); --pill-ink: #0b1a36;
+  }
+  [data-scheme="gruen"] {
+    --primary: #a8dab5; --accent: #8fd6a1; --accent-dk: #c2ecc9; --deco: #8bc34a;
+    --bar: #0f2416; --glow: rgba(60, 160, 90, 0.3); --pill-ink: #0f2416;
+  }
+  [data-scheme="violett"] {
+    --primary: #d4bfff; --accent: #c9a8ff; --accent-dk: #e2d4ff;
+    --bar: #1e1030; --glow: rgba(140, 90, 220, 0.3); --pill-ink: #1e1030;
+  }
+  [data-scheme="graphit"] {
+    --primary: #e6e8eb; --accent: #8ab4f8; --accent-dk: #b3cdfb;
+    --bar: #0d1117; --glow: rgba(120, 140, 170, 0.25); --pill-ink: #0d1117;
+  }
+}
+
+/* ---------- Grundlayout / base layout ---------- */
+* { box-sizing: border-box; }
+
+html { font-size: 112.5%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Lexend, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+.skip-link {
+  position: absolute; left: 0.5rem; top: -3rem; z-index: 10;
+  background: var(--accent); color: var(--on-accent);
+  padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600;
+}
+.skip-link:focus { top: 0.5rem; }
+
+h1, h2, h3 { color: var(--primary); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; margin: 0 0 0.75rem; }
+h2 { font-size: 1.5rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.35rem; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+li { margin: 0.35rem 0; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-dk); }
+a:focus-visible, main:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+}
+main:focus { outline: none; }
+
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.92em; }
+
+/* ---------- Kopfleiste / top bar ---------- */
+.topbar { background: var(--bar); color: #fff; border-bottom: 4px solid var(--deco); }
+.topbar .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem 1.5rem; padding-top: 0.8rem; padding-bottom: 0.8rem;
+}
+.topbar a { color: #fff; text-decoration: none; }
+.topbar a:focus-visible { outline: 3px solid var(--hero-accent); outline-offset: 2px; }
+.brand { font-weight: 700; letter-spacing: 0.01em; }
+.topbar ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; }
+.topbar li { margin: 0; }
+.topbar nav a { display: inline-block; padding: 0.35rem 0.85rem; border-radius: 999px; }
+.topbar nav a:hover { background: rgba(255, 255, 255, 0.14); text-decoration: underline; }
+.topbar nav a[aria-current="page"] { background: var(--pill); color: var(--pill-ink); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: radial-gradient(60rem 20rem at 110% -20%, var(--glow), transparent 70%), var(--bar);
+  color: var(--hero-ink);
+}
+.hero header { padding: 3rem 0 2.25rem; }
+.hero h1 { color: var(--hero-ink); }
+.eyebrow {
+  font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 600; color: var(--hero-accent); margin: 0 0 0.75rem;
+}
+.lead { font-size: 1.2rem; color: var(--hero-lead); margin: 0 0 1.5rem; max-width: 38rem; }
+.hero a { color: var(--hero-accent); }
+.hero a:focus-visible { outline-color: var(--hero-accent); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.btn, .content a.btn {
+  display: inline-block; padding: 0.75rem 1.4rem; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
+}
+.content a.btn { margin: 0 1rem 0.5rem 0; }
+.btn:hover, .content a.btn:hover { background: var(--accent-dk); color: var(--on-accent); }
+.hero .btn { background: var(--hero-accent); color: var(--bar); }
+.hero .btn:hover { background: #ffffff; color: var(--bar); }
+
+/* Kennzahlen im Hero / key facts in the hero */
+.facts {
+  list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem;
+}
+.facts > li {
+  margin: 0; padding: 0.8rem 1rem; border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid var(--deco);
+}
+.facts strong { display: block; font-size: 1.3rem; color: #fff; }
+.facts span { color: var(--hero-lead); font-size: 0.95rem; }
+
+/* ---------- Inhalt / content ---------- */
+main { padding: 0 0 3rem; }
+.content { padding-top: 1rem; }
+.content h2 { padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--line); }
+.content > h2:first-child { border-top: 0; margin-top: 0; }
+
+/* Karten: Liste mit {: .cards} / cards: list marked {: .cards} */
+.cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.cards > li {
+  margin: 0; padding: 1.1rem 1.25rem; background: var(--surface);
+  border: 1px solid var(--line); border-left: 4px solid var(--deco); border-radius: var(--radius);
+}
+.cards h3 { margin-top: 0; }
+.cards p { margin-bottom: 0.5rem; color: var(--muted); }
+.cards p:last-child { margin-bottom: 0; }
+.cards strong { color: var(--ink); }
+
+/* Kenntnisse: Liste mit {: .skills} / skills: list marked {: .skills} */
+.skills { list-style: none; padding: 0; }
+.skills > li { margin: 0 0 0.9rem; color: var(--muted); }
+.skills strong { display: block; color: var(--ink); }
+
+/* Zeitleiste: nummerierte Liste mit {: .timeline} / timeline: numbered list marked {: .timeline} */
+.timeline { list-style: none; padding: 0 0 0 1.5rem; margin: 0 0 1rem; border-left: 2px solid var(--line); }
+.timeline > li { position: relative; margin: 0 0 1.25rem; }
+.timeline > li::before {
+  content: ""; position: absolute; left: calc(-1.5rem - 7px); top: 0.55rem;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--deco);
+}
+.timeline em { display: block; font-style: normal; font-size: 0.9rem; color: var(--muted); }
+.timeline strong { display: block; }
+.timeline p { margin-bottom: 0.25rem; }
+
+/* ---------- Fußzeile / footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+footer p { margin: 0 0 0.5rem; }
+footer a { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --muted: var(--ink); --line: var(--ink); }
+}

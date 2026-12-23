@@ -1,0 +1,101 @@
+{%- comment -%}
+  Seitenlayout für alle Seiten. Normalerweise musst du hier nichts ändern.
+  Page layout for all pages. Usually you do not need to change anything here.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang | default: "de" -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.de -%}
+{%- assign home = site.pages | where: "lang", lang | where: "nav_order", 1 | first -%}
+{%- assign menu = site.pages | where: "lang", lang | where_exp: "p", "p.menu" | sort: "nav_order" -%}
+{%- assign other = nil -%}
+{%- if page.ref -%}
+  {%- assign other = site.pages | where: "ref", page.ref | where_exp: "p", "p.lang != lang" | first -%}
+{%- endif -%}
+{%- assign description = page.description | default: site.description -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-scheme="{{ site.color_scheme | default: 'petrol' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title | strip_html | escape }} – {% endif %}{{ site.title | escape }}</title>
+  {%- if description %}
+  <meta name="description" content="{{ description | strip_html | escape }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if other %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ other.lang }}" href="{{ other.url | absolute_url }}">
+  {%- endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">{{ t.skip }}</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="{{ home.url | default: '/' | relative_url }}">{{ site.title | escape }}</a>
+      <nav aria-label="{{ t.nav }}">
+        <ul>
+          {%- for p in menu %}
+          <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.menu | escape }}</a></li>
+          {%- endfor %}
+          {%- if other %}
+          {%- assign other_name = site.data.i18n[other.lang].language_name | default: other.lang %}
+          <li><a href="{{ other.url | relative_url }}" lang="{{ other.lang }}" hreflang="{{ other.lang }}">{{ other_name }}</a></li>
+          {%- endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <div class="hero">
+      <div class="wrap">
+        <header>
+          {%- if page.tagline %}
+          <p class="eyebrow">{{ page.tagline }}</p>
+          {%- endif %}
+          <h1>{{ page.title | default: site.title }}</h1>
+          {%- if page.intro %}
+          <p class="lead">{{ page.intro }}</p>
+          {%- endif %}
+          {%- if page.button or page.link %}
+          <p class="btn-row">
+            {%- if page.button %}
+            <a class="btn" href="{{ page.button_url }}">{{ page.button }}</a>
+            {%- endif %}
+            {%- if page.link %}
+            <a href="{{ page.link_url }}">{{ page.link }}</a>
+            {%- endif %}
+          </p>
+          {%- endif %}
+          {%- if page.facts %}
+          <ul class="facts" role="list" aria-label="{{ t.facts }}">
+            {%- for f in page.facts %}
+            <li><strong>{{ f.value }}</strong> <span>{{ f.label }}</span></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </header>
+      </div>
+    </div>
+
+    <div class="wrap content">
+      {{ content
+         | replace: '<ul class="cards">', '<ul class="cards" role="list">'
+         | replace: '<ul class="skills">', '<ul class="skills" role="list">'
+         | replace: '<ol class="timeline">', '<ol class="timeline" role="list">' }}
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      {%- if description %}
+      <p>{{ description }}</p>
+      {%- endif %}
+      {%- if site.github_username %}
+      <p><a href="https://github.com/{{ site.github_username }}">GitHub: {{ site.github_username }}</a></p>
+      {%- endif %}
+    </div>
+  </footer>
+</body>
+</html>

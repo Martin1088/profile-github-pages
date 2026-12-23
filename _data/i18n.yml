@@ -1,0 +1,11 @@
+# Texte der Oberfläche in beiden Sprachen. / Interface texts in both languages.
+de:
+  skip: "Zum Inhalt springen"
+  nav: "Hauptmenü"
+  language_name: "Deutsch"
+  facts: "Kennzahlen"
+en:
+  skip: "Skip to content"
+  nav: "Main menu"
+  language_name: "English"
+  facts: "Key facts"
